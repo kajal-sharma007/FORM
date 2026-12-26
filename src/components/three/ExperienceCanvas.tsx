@@ -1,16 +1,18 @@
 "use client";
 
+import { Environment } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Component, type ReactNode, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Component, lazy, type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ACESFilmicToneMapping, MathUtils, PCFShadowMap, Plane, Vector3 } from "three";
-import type { Journey, LightPreset, SceneStatus } from "@/config/scene";
+import { lightPresets, type Journey, type LightPreset, type SceneStatus } from "@/config/scene";
 import { roofHeight, type FacadeFinish, type Shot } from "@/config/exploration";
 import type { Study } from "@/config/studies";
 import { ArchitecturalModel } from "./ArchitecturalModel";
-import { Furnishings } from "./Furnishings";
 import { CameraRig } from "./CameraRig";
 import { LightingRig } from "./LightingRig";
 import { ReflectingPool } from "./ReflectingPool";
+
+const Furnishings = lazy(() => import("./Furnishings"));
 
 type Props = {
   study: Study; journey: Journey; preset: LightPreset; closed?: boolean;
@@ -18,10 +20,10 @@ type Props = {
   onStatus: (status: SceneStatus) => void;
 };
 
-class SceneBoundary extends Component<{ children: ReactNode; onStatus: Props["onStatus"] }, { failed: boolean }> {
+class SceneBoundary extends Component<{ children: ReactNode; onStatus?: Props["onStatus"] }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() { this.props.onStatus("static"); }
+  componentDidCatch() { this.props.onStatus?.("static"); }
   render() { return this.state.failed ? null : this.props.children; }
 }
 
@@ -116,6 +118,12 @@ function Scene({ journey, study, preset, closed = false, shot, comparison, cutHe
   const host = useRef<HTMLDivElement>(null);
   const sectionPlane = useMemo(() => new Plane(new Vector3(0, -1, 0), 6.5), []);
   const slim = useSyncExternalStore(subscribeViewport,phone,() => false);
+  const [loadDetails, setLoadDetails] = useState(false);
+  const reportStatus = useCallback((status: SceneStatus) => {
+    onStatus(status);
+    if (status === "ready") setLoadDetails(true);
+  }, [onStatus]);
+
   return (
     <div className="experience-canvas" ref={host} data-testid="experience-canvas" data-model={study.model}>
       <Canvas frameloop="demand" dpr={[.8,slim ? 1.18 : 1.65]} shadows={{ type: PCFShadowMap }}
@@ -131,13 +139,26 @@ function Scene({ journey, study, preset, closed = false, shot, comparison, cutHe
         <CameraRig journey={journey} cameraKeys={study.route} shot={shot} comparison={comparison} />
         <SectionHeight plane={sectionPlane} height={cutHeight === undefined ? 6.5 : Math.min(cutHeight, roofHeight[study.id])} />
         <FrameBudget host={host} journey={journey} />
+        <LightingRig preset={preset} daylight={daylight} positions={study.lighting} />
         <Suspense key={study.id} fallback={null}>
-          <LightingRig preset={preset} daylight={daylight} positions={study.lighting} />
           <ArchitecturalModel journey={journey} model={study.model} doorPosition={study.door} closed={closed} sectionPlane={sectionPlane} facade={facade} />
-          <Furnishings journey={journey} study={study.id} sectionPlane={sectionPlane} />
           {study.pool && <ReflectingPool journey={journey} bounds={study.pool} />}
-          <SceneStatusReporter onStatus={onStatus} />
+          <SceneStatusReporter onStatus={reportStatus} />
+          {loadDetails && (
+            <SceneBoundary>
+              <Suspense fallback={null}>
+                <Furnishings journey={journey} study={study.id} sectionPlane={sectionPlane} />
+              </Suspense>
+            </SceneBoundary>
+          )}
         </Suspense>
+        {loadDetails && (
+          <SceneBoundary>
+            <Suspense fallback={null}>
+              <Environment files="/environments/autumn-field.hdr" environmentIntensity={lightPresets.golden.reflections} />
+            </Suspense>
+          </SceneBoundary>
+        )}
       </Canvas>
     </div>
   );

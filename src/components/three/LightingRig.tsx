@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Environment, Sky } from "@react-three/drei";
+import { Sky } from "@react-three/drei";
 import { Color, DirectionalLight, HemisphereLight, MathUtils, PointLight, Vector3 } from "three";
 import { daylightStops } from "@/config/exploration";
 import { lightPresets, type LightPreset } from "@/config/scene";
@@ -50,6 +50,7 @@ export function LightingRig({ preset, daylight, positions }: {
     if (!sun.current || !fill.current) return;
     const needsUpdate = sun.current.position.distanceToSquared(goal.lightPosition) > .0001
       || Math.abs(sun.current.intensity - goal.intensity) > .003;
+    const reflectionsChanging = scene.environment && Math.abs(scene.environmentIntensity - goal.reflections) > .003;
     const alpha = needsUpdate ? 1 - Math.exp(-Math.min(delta || .016, .035) * 6) : 1;
     sun.current.position.lerp(goal.lightPosition, alpha);
     sun.current.color.lerp(goal.sunColor, alpha);
@@ -65,10 +66,8 @@ export function LightingRig({ preset, daylight, positions }: {
         lamp.intensity = MathUtils.lerp(lamp.intensity, goal.interior, alpha);
       }
     }
-    if (needsUpdate) {
-      gl.shadowMap.needsUpdate = true;
-      invalidate();
-    }
+    if (needsUpdate) gl.shadowMap.needsUpdate = true;
+    if (needsUpdate || reflectionsChanging) invalidate();
   });
 
   return (
@@ -76,7 +75,6 @@ export function LightingRig({ preset, daylight, positions }: {
       <color attach="background" args={[lightPresets.golden.sky]} />
       {goal.haze !== null && <Sky distance={90} sunPosition={goal.skyPosition}
         turbidity={goal.haze} rayleigh={1.7} mieCoefficient={.004} mieDirectionalG={.73} />}
-      <Environment files="/environments/autumn-field.hdr" environmentIntensity={lightPresets.golden.reflections} />
       <hemisphereLight ref={fill} args={[lightPresets.golden.sky, lightPresets.golden.ground, lightPresets.golden.fill]} />
       <directionalLight ref={sun} name="Daylight" color={lightPresets.golden.sun} intensity={lightPresets.golden.intensity}
         position={lightPresets.golden.position} castShadow shadow-mapSize={[mapSize,mapSize]}

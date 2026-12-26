@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
 
+test("the camera works while furnishings and reflections are still downloading", async ({ page }) => {
+  const detailFiles = /\/(?:models\/apartment-room\.glb|environments\/autumn-field\.hdr)$/;
+  const { promise, resolve } = Promise.withResolvers<void>();
+  await page.route(detailFiles, async (route) => {
+    await promise;
+    await route.continue();
+  });
+
+  try {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".studio")).toHaveAttribute("data-scene-status", "ready", { timeout: 55_000 });
+    await page.getByRole("link", { name: "Enter the walkthrough" }).click();
+    const stage = page.locator(".journey-stage");
+    await expect.poll(async () => Number(await stage.getAttribute("data-camera-progress"))).toBeCloseTo(0.045, 3);
+
+    const detailResponses = ["/models/apartment-room.glb", "/environments/autumn-field.hdr"].map((path) =>
+      page.waitForResponse((response) => new URL(response.url()).pathname === path)
+    );
+    resolve();
+    for (const response of await Promise.all(detailResponses)) expect(response.ok()).toBe(true);
+    await expect(page.locator(".studio")).toHaveAttribute("data-scene-status", "ready");
+  } finally {
+    resolve();
+  }
+});
+
 test("studio anchors, reverse camera progress, room controls and light presets", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const errors: string[] = [];

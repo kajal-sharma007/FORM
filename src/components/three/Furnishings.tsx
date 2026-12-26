@@ -171,7 +171,7 @@ function arrange<T extends string>(
   return group;
 }
 
-export function Furnishings({ journey, study, sectionPlane }: { journey: Journey; study: StudyId; sectionPlane: Plane }) {
+export default function Furnishings({ journey, study, sectionPlane }: { journey: Journey; study: StudyId; sectionPlane: Plane }) {
   const renderer = useThree((state) => state.gl);
   const assets = useLoader(GLTFLoader,assetFiles,(loader) => {
     loader.setKTX2Loader(decoder(renderer));
@@ -209,6 +209,7 @@ export function Furnishings({ journey, study, sectionPlane }: { journey: Journey
   const groups = useRef<{interior: Group; exterior: Group} | null>(null);
   useLayoutEffect(() => {
     groups.current = {interior, exterior};
+    lastProgress.current = -1;
     return () => { groups.current = null; };
   }, [interior, exterior]);
 

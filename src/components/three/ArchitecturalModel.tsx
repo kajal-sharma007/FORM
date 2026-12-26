@@ -41,6 +41,8 @@ export function ArchitecturalModel({ journey, model, doorPosition, closed, secti
   journey: Journey; model: string; doorPosition?: readonly [number, number, number]; closed: boolean;
   sectionPlane: Plane; facade: FacadeFinish;
 }) {
+  // Start the texture requests before the model read can suspend this render.
+  useTexture.preload(textureUrls);
   const { scene } = useGLTF(model, false, false);
   const textures = useTexture(textureUrls);
   const invalidate = useThree((state) => state.invalidate);
