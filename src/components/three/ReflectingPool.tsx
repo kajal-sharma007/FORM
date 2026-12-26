@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { LinearFilter, PlaneGeometry } from "three";
 import { Reflector } from "three/addons/objects/Reflector.js";
@@ -40,6 +40,7 @@ const waterShader = {
 
 export function ReflectingPool({ journey, bounds }: { journey: Journey; bounds: readonly [number, number, number, number] }) {
   const width = useThree((state) => state.size.width);
+  const invalidate = useThree((state) => state.invalidate);
   const narrow = width < 800;
   const water = useMemo(() => {
     const [x0,z0,x1,z1] = bounds;
@@ -55,6 +56,24 @@ export function ReflectingPool({ journey, bounds }: { journey: Journey; bounds: 
     return surface;
   }, [narrow,bounds]);
   const surface = useRef<Reflector>(null);
+
+  useLayoutEffect(() => {
+    const reflector = surface.current;
+    if (!reflector) return;
+    const capture = reflector.onBeforeRender;
+    let lastCapture = -Infinity;
+    reflector.onBeforeRender = (...args) => {
+      const now = performance.now();
+      // Reuse the previous reflection between captures so scroll can render at display rate.
+      if (now - lastCapture < 32) {
+        invalidate();
+        return;
+      }
+      lastCapture = now;
+      capture.call(reflector, ...args);
+    };
+    return () => { reflector.onBeforeRender = capture; };
+  }, [water, invalidate]);
 
   useEffect(() => () => {
     water.geometry.dispose();

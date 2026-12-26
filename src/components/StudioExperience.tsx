@@ -119,7 +119,7 @@ export function StudioExperience({ studioEmail }: { studioEmail?: string }) {
         <Contact studioEmail={studioEmail} staticImage={reducedMotion ? study.images.exterior : undefined} />
       </main>
       {!reducedMotion && !tool && (
-        <TourControls active={active} study={study} preset={preset} status={displayedStatus} viewOnly={viewOnly}
+        <TourControls active={active} study={study} journey={journey} preset={preset} status={displayedStatus} viewOnly={viewOnly}
           onLightChange={setPreset} onViewChange={setViewOnly} />
       )}
     </div>

@@ -5,7 +5,7 @@ import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { Group, InstancedMesh, Material, MathUtils, Matrix4, Mesh, Object3D, Plane, WebGLRenderer } from "three";
+import { Group, InstancedMesh, Material, MathUtils, Matrix4, Mesh, Object3D, Plane, Texture, WebGLRenderer } from "three";
 import type { Journey } from "@/config/scene";
 import type { StudyId } from "@/config/studies";
 
@@ -118,6 +118,7 @@ function arrange<T extends string>(
   assets: { scene: Object3D }[],
 ) {
   const group = new Group();
+  group.visible = false;
   const itemTransform = new Object3D();
   const instanceMatrix = new Matrix4();
 
@@ -168,11 +169,29 @@ function arrange<T extends string>(
       group.add(model);
     }
   }
+  for (const object of group.children) object.visible = false;
   return group;
+}
+
+type FurnitureLayer = { group: Group; next: number; from: number; to: number };
+
+function revealFurniture(layer: FurnitureLayer, progress: number) {
+  const { group } = layer;
+  const rise = MathUtils.smoothstep(progress, layer.from, layer.to);
+  group.visible = rise > .025;
+  group.scale.y = Math.max(.01, rise);
+  if (!group.visible || layer.next >= group.children.length) return false;
+
+  // Spread first draw calls across frames while the assembly is still rising.
+  group.children[layer.next++].visible = true;
+  return true;
 }
 
 export default function Furnishings({ journey, study, sectionPlane }: { journey: Journey; study: StudyId; sectionPlane: Plane }) {
   const renderer = useThree((state) => state.gl);
+  const camera = useThree((state) => state.camera);
+  const scene = useThree((state) => state.scene);
+  const invalidate = useThree((state) => state.invalidate);
   const assets = useLoader(GLTFLoader,assetFiles,(loader) => {
     loader.setKTX2Loader(decoder(renderer));
     loader.setMeshoptDecoder(MeshoptDecoder);
@@ -206,25 +225,65 @@ export default function Furnishings({ journey, study, sectionPlane }: { journey:
     sectionMaterials.forEach((material) => material.dispose());
   }, [interior, exterior, sectionMaterials]);
   const lastProgress = useRef(-1);
-  const groups = useRef<{interior: Group; exterior: Group} | null>(null);
+  const groups = useRef<{ layers: FurnitureLayer[]; prepared: boolean } | null>(null);
   useLayoutEffect(() => {
-    groups.current = {interior, exterior};
+    groups.current = { prepared: false, layers: [
+      { group: exterior, next: 0, from: .07, to: .19 },
+      { group: interior, next: 0, from: .115, to: .214 },
+    ] };
     lastProgress.current = -1;
     return () => { groups.current = null; };
   }, [interior, exterior]);
 
+  useEffect(() => {
+    const current = groups.current;
+    if (!current) return;
+    const textures = new Set<Texture>();
+    for (const group of [exterior, interior]) {
+      group.traverse((object) => {
+        if (!(object instanceof Mesh)) return;
+        for (const material of [object.material].flat()) {
+          for (const value of Object.values(material)) {
+            if (value instanceof Texture) textures.add(value);
+          }
+        }
+      });
+    }
+    const jobs = [
+      () => renderer.compile(exterior, camera, scene),
+      () => renderer.compile(interior, camera, scene),
+      ...Array.from(textures, (texture) => () => renderer.initTexture(texture)),
+    ];
+
+    // Prepare hidden meshes in short batches so their first visible frame does not upload everything.
+    let nextJob = 0;
+    const prepare = () => {
+      const deadline = performance.now() + 4;
+      try {
+        do { jobs[nextJob++](); } while (nextJob < jobs.length && performance.now() < deadline);
+      } catch {
+        nextJob = jobs.length;
+      }
+      if (nextJob < jobs.length) {
+        frame = requestAnimationFrame(prepare);
+        return;
+      }
+      current.prepared = true;
+      invalidate();
+    };
+    let frame = requestAnimationFrame(prepare);
+    return () => cancelAnimationFrame(frame);
+  }, [renderer, camera, scene, invalidate, exterior, interior]);
+
   useFrame(({ gl }) => {
-    if (!groups.current) return;
-    const { interior, exterior } = groups.current;
+    if (!groups.current?.prepared) return;
     const progress = journey.progress;
-    if (lastProgress.current === progress) return;
-    const interiorRise = MathUtils.smoothstep(progress,.115,.214);
-    const exteriorRise = MathUtils.smoothstep(progress,.07,.19);
-    interior.visible = interiorRise > .025;
-    exterior.visible = exteriorRise > .025;
-    interior.scale.y = Math.max(.01,interiorRise);
-    exterior.scale.y = Math.max(.01,exteriorRise);
-    if (progress < .23 || lastProgress.current < .23) gl.shadowMap.needsUpdate = true;
+    for (const layer of groups.current.layers) {
+      if (!revealFurniture(layer, progress)) continue;
+      gl.shadowMap.needsUpdate = true;
+      if (layer.next < layer.group.children.length) invalidate();
+    }
+    if (progress !== lastProgress.current && (progress < .23 || lastProgress.current < .23)) gl.shadowMap.needsUpdate = true;
     lastProgress.current = progress;
   }, -1);
 

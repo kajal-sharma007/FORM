@@ -1,13 +1,14 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Layers3 } from "lucide-react";
-import type { LightPreset, SceneStatus } from "@/config/scene";
+import type { Journey, LightPreset, SceneStatus } from "@/config/scene";
 import type { Study } from "@/config/studies";
 import { LightingMenu } from "./LightingMenu";
 import { RoomNavigator } from "./RoomNavigator";
 
 type Props = {
   study: Study;
+  journey: Journey;
   active: number;
   preset: LightPreset;
   status: SceneStatus;
@@ -16,7 +17,7 @@ type Props = {
   onViewChange: (viewOnly: boolean) => void;
 };
 
-export function TourControls({ active, study, preset, status, viewOnly, onLightChange, onViewChange }: Props) {
+export function TourControls({ active, study, journey, preset, status, viewOnly, onLightChange, onViewChange }: Props) {
   const { chapters } = study;
   const chapter = chapters[active];
   if (!chapter) return null;
@@ -29,7 +30,7 @@ export function TourControls({ active, study, preset, status, viewOnly, onLightC
       {status === "ready" && <LightingMenu preset={preset} onChange={onLightChange} />}
       <nav className="tour-controls__chapters" aria-label="Walkthrough stops">
         <a href={`#${previous}`} aria-label="Previous stop"><ChevronLeft size={18} aria-hidden="true" /></a>
-        <RoomNavigator study={study} active={active} />
+        <RoomNavigator study={study} active={active} journey={journey} />
         <a href={`#${next}`} aria-label="Next stop"><ChevronRight size={18} aria-hidden="true" /></a>
       </nav>
       <button className="tour-controls__toggle" type="button" aria-label={viewOnly ? "Show chapter" : "View room"} aria-pressed={viewOnly} onClick={() => onViewChange(!viewOnly)}>

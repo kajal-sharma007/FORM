@@ -61,21 +61,26 @@ function SceneStatusReporter({ onStatus }: Pick<Props, "onStatus">) {
   return null;
 }
 
-function FrameBudget({ host, journey }: { host: React.RefObject<HTMLDivElement | null>; journey: Journey }) {
+function FrameBudget({ host, journey, limit, onResolutionChange }: {
+  host: React.RefObject<HTMLDivElement | null>;
+  journey: Journey;
+  limit: number;
+  onResolutionChange: (dpr: number) => void;
+}) {
   const measurements = useRef({ previous: -1, slow: 0, fast: 0, frame: 0 });
-  useFrame(({ gl, size, viewport, setDpr }, delta) => {
+  useFrame(({ gl, viewport }, delta) => {
     const data = measurements.current;
     const current = journey.progress;
-    const limit = Math.min(devicePixelRatio || 1, size.width < 800 ? 1.18 : 1.65);
     if (data.previous >= 0 && data.previous !== current) {
-      data.slow = delta > .026 ? data.slow + 1 : Math.max(0, data.slow - 2);
+      const ceiling = Math.min(devicePixelRatio || 1, limit);
+      data.slow = delta > .026 ? data.slow + 1 : Math.max(0, data.slow - 1);
       data.fast = delta < .019 ? data.fast + 1 : 0;
-      if (data.slow > 16 && viewport.dpr > .82) {
-        setDpr(Math.max(.8, viewport.dpr - .14));
+      if (data.slow >= 8 && viewport.dpr > .82) {
+        onResolutionChange(Math.max(.8, viewport.dpr - .18));
         data.slow = 0;
       }
-      if (data.fast > 85 && viewport.dpr < limit) {
-        setDpr(Math.min(limit, viewport.dpr + .1));
+      if (data.fast >= 120 && viewport.dpr < ceiling) {
+        onResolutionChange(Math.min(ceiling, viewport.dpr + .1));
         data.fast = 0;
       }
     }
@@ -92,11 +97,15 @@ function FrameBudget({ host, journey }: { host: React.RefObject<HTMLDivElement |
 }
 
 const subscribeViewport = (listener: () => void) => {
-  const media = matchMedia("(max-width: 800px)");
-  media.addEventListener("change",listener);
-  return () => media.removeEventListener("change",listener);
+  window.addEventListener("resize", listener);
+  return () => window.removeEventListener("resize", listener);
 };
-const phone = () => matchMedia("(max-width: 800px)").matches;
+
+function renderResolutionLimit() {
+  const viewportPixels = Math.max(1, innerWidth * innerHeight);
+  const displayLimit = innerWidth <= 800 ? 1.18 : 1.65;
+  return Math.max(.8, Math.min(displayLimit, Math.sqrt(2_300_000 / viewportPixels)));
+}
 
 function SectionHeight({ plane, height }: { plane: Plane; height: number }) {
   const invalidate = useThree((state) => state.invalidate);
@@ -117,7 +126,8 @@ function SectionHeight({ plane, height }: { plane: Plane; height: number }) {
 function Scene({ journey, study, preset, closed = false, shot, comparison, cutHeight, facade, daylight, onStatus }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const sectionPlane = useMemo(() => new Plane(new Vector3(0, -1, 0), 6.5), []);
-  const slim = useSyncExternalStore(subscribeViewport,phone,() => false);
+  const resolutionLimit = useSyncExternalStore(subscribeViewport, renderResolutionLimit, () => 1);
+  const [adaptiveDpr, setAdaptiveDpr] = useState(1.65);
   const [loadDetails, setLoadDetails] = useState(false);
   const reportStatus = useCallback((status: SceneStatus) => {
     onStatus(status);
@@ -126,7 +136,7 @@ function Scene({ journey, study, preset, closed = false, shot, comparison, cutHe
 
   return (
     <div className="experience-canvas" ref={host} data-testid="experience-canvas" data-model={study.model}>
-      <Canvas frameloop="demand" dpr={[.8,slim ? 1.18 : 1.65]} shadows={{ type: PCFShadowMap }}
+      <Canvas frameloop="demand" dpr={[.8, Math.min(resolutionLimit, adaptiveDpr)]} shadows={{ type: PCFShadowMap }}
         camera={{ position: [0, 26, 1.9], fov: 41, near: .07, far: 120 }}
         gl={{ alpha: false, antialias: true, powerPreference: "high-performance", toneMapping: ACESFilmicToneMapping }}
         onCreated={({ gl }) => {
@@ -138,7 +148,7 @@ function Scene({ journey, study, preset, closed = false, shot, comparison, cutHe
         }}>
         <CameraRig journey={journey} cameraKeys={study.route} shot={shot} comparison={comparison} />
         <SectionHeight plane={sectionPlane} height={cutHeight === undefined ? 6.5 : Math.min(cutHeight, roofHeight[study.id])} />
-        <FrameBudget host={host} journey={journey} />
+        <FrameBudget host={host} journey={journey} limit={resolutionLimit} onResolutionChange={setAdaptiveDpr} />
         <LightingRig preset={preset} daylight={daylight} positions={study.lighting} />
         <Suspense key={study.id} fallback={null}>
           <ArchitecturalModel journey={journey} model={study.model} doorPosition={study.door} closed={closed} sectionPlane={sectionPlane} facade={facade} />

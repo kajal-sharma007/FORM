@@ -41,6 +41,8 @@ test("studio anchors, reverse camera progress, room controls and light presets",
   await menu.getByRole("link", { name: "Approach" }).click();
   await expect(page).toHaveURL(/#approach$/);
   await expect(stage).toHaveAttribute("data-camera-progress", "0.3000");
+  const progress = page.locator(".tour-controls__progress");
+  await expect(progress).toHaveCSS("--route-progress", "0.3000");
   await expect(menu.getByRole("link", { name: "Approach" })).toHaveAttribute("aria-current", "location");
   const approach = page.getByRole("heading",{name:"From sketch to space."});
   await expect(approach).toBeVisible();
@@ -74,6 +76,7 @@ test("studio anchors, reverse camera progress, room controls and light presets",
   await expect(lighting).toBeFocused();
   await page.getByRole("link", { name: "Next stop" }).click();
   await expect(stage).toHaveAttribute("data-camera-progress","0.4600");
+  await expect(progress).toHaveCSS("--route-progress", "0.4600");
   await page.getByRole("link", { name: "Previous stop" }).click();
   await expect(stage).toHaveAttribute("data-camera-progress","0.3000");
 

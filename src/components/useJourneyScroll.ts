@@ -76,15 +76,19 @@ export function useJourneyScroll(
       }
 
       const index = Math.max(0,Math.min(chapter,chapters.length-1));
-      element!.style.setProperty("--route-progress", String(position));
-      stage.dataset.cameraProgress = position.toFixed(4);
-      stage.dataset.loadingPhase = currentScroll > heroEnd * 0.75 ? "entered" : "initial";
-      stage.dataset.poster = tool === "design-details" ? "interior" : tool === "material-lab" ? "materials" : position < 0.41 ? "courtyard" : position < 0.56 ? "materials" : position < 0.7 ? "courtyard" : position < 0.82 ? "interior" : "courtyard";
-      stage.dataset.contact = chapter === chapters.length ? "true" : "false";
+      const cameraProgress = position.toFixed(4);
+      const loadingPhase = currentScroll > heroEnd * 0.75 ? "entered" : "initial";
+      const poster = tool === "design-details" ? "interior" : tool === "material-lab" ? "materials" : position < 0.41 ? "courtyard" : position < 0.56 ? "materials" : position < 0.7 ? "courtyard" : position < 0.82 ? "interior" : "courtyard";
+      const atContact = chapter === chapters.length ? "true" : "false";
+      if (stage.dataset.cameraProgress !== cameraProgress) stage.dataset.cameraProgress = cameraProgress;
+      if (stage.dataset.loadingPhase !== loadingPhase) stage.dataset.loadingPhase = loadingPhase;
+      if (stage.dataset.poster !== poster) stage.dataset.poster = poster;
+      if (stage.dataset.contact !== atContact) stage.dataset.contact = atContact;
       if (!reducedMotion) {
         const start = starts[index] ?? 0;
-        const entry = Math.max(0, Math.min(1, (currentScroll - start + 70) / 140));
-        panels[index]?.style.setProperty("--card-reveal", String(entry));
+        const reveal = String(Math.max(0, Math.min(1, (currentScroll - start + 70) / 140)));
+        const panel = panels[index];
+        if (panel && panel.style.getPropertyValue("--card-reveal") !== reveal) panel.style.setProperty("--card-reveal", reveal);
       }
     }
 
