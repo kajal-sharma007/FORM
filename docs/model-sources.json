@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "apartment-room",
+    "url": "https://tevy.dev/models/apartment-room/v2/lod0.glb",
+    "lod": 0,
+    "license": "CC0-1.0",
+    "bytes": 1464244,
+    "dimensions": {
+      "x": 6.208,
+      "y": 3.005,
+      "z": 4.165
+    }
+  },
+  {
+    "slug": "dining-table",
+    "url": "https://tevy.dev/models/dining-table/v2/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 316332,
+    "dimensions": {
+      "x": 1.818,
+      "y": 1.394,
+      "z": 0.9
+    }
+  },
+  {
+    "slug": "dining-chair",
+    "url": "https://tevy.dev/models/dining-chair/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 184428,
+    "dimensions": {
+      "x": 0.449,
+      "y": 0.817,
+      "z": 0.505
+    }
+  },
+  {
+    "slug": "double-bed",
+    "url": "https://tevy.dev/models/double-bed/v1/lod0.glb",
+    "lod": 0,
+    "license": "CC0-1.0",
+    "bytes": 1056856,
+    "dimensions": {
+      "x": 1.804,
+      "y": 1.12,
+      "z": 2.1
+    }
+  },
+  {
+    "slug": "olive-tree",
+    "url": "https://tevy.dev/models/olive-tree/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 1265240,
+    "dimensions": {
+      "x": 7.943,
+      "y": 6.262,
+      "z": 7.429
+    }
+  },
+  {
+    "slug": "bathroom-vanity",
+    "url": "https://tevy.dev/models/bathroom-vanity/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 103516,
+    "dimensions": {
+      "x": 0.81,
+      "y": 1.395,
+      "z": 0.489
+    }
+  },
+  {
+    "slug": "shower-enclosure",
+    "url": "https://tevy.dev/models/shower-enclosure/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 1354656,
+    "dimensions": {
+      "x": 0.94,
+      "y": 2,
+      "z": 0.963
+    }
+  },
+  {
+    "slug": "toilet",
+    "url": "https://tevy.dev/models/toilet/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 70332,
+    "dimensions": {
+      "x": 0.362,
+      "y": 0.784,
+      "z": 0.662
+    }
+  },
+  {
+    "slug": "sun-lounger",
+    "url": "https://tevy.dev/models/sun-lounger/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 237928,
+    "dimensions": {
+      "x": 0.722,
+      "y": 0.84,
+      "z": 1.904
+    }
+  },
+  {
+    "slug": "oak-kitchen-open-shelf",
+    "url": "https://tevy.dev/models/oak-kitchen-open-shelf/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 267312,
+    "dimensions": {
+      "x": 0.6,
+      "y": 0.72,
+      "z": 0.32
+    }
+  },
+  {
+    "slug": "kitchen-base-unit-sink",
+    "url": "https://tevy.dev/models/kitchen-base-unit-sink/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 280584,
+    "dimensions": {
+      "x": 1.2,
+      "y": 1.182,
+      "z": 0.627
+    }
+  },
+  {
+    "slug": "cooker",
+    "url": "https://tevy.dev/models/cooker/v2/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 124780,
+    "dimensions": {
+      "x": 0.6,
+      "y": 0.902,
+      "z": 0.659
+    }
+  },
+  {
+    "slug": "carved-oak-armchair",
+    "url": "https://tevy.dev/models/carved-oak-armchair/v1/lod1.glb",
+    "lod": 1,
+    "license": "CC0-1.0",
+    "bytes": 54368,
+    "dimensions": {
+      "x": 0.655,
+      "y": 1.37,
+      "z": 0.58
+    }
+  },
+  {
+    "slug": "ribbed-white-vase",
+    "url": "https://tevy.dev/models/ribbed-white-vase/v1/lod0.glb",
+    "lod": 0,
+    "license": "CC0-1.0",
+    "bytes": 121804,
+    "dimensions": {
+      "x": 0.21,
+      "y": 0.248,
+      "z": 0.208
+    }
+  },
+  {
+    "slug": "olive-tree-distant",
+    "url": "https://tevy.dev/models/olive-tree/v1/lod2.glb",
+    "lod": 2,
+    "license": "CC0-1.0",
+    "bytes": 437816,
+    "dimensions": {
+      "x": 7.943,
+      "y": 6.262,
+      "z": 7.429
+    }
+  }
+]

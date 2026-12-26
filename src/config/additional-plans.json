@@ -1,0 +1,76 @@
+{
+  "ridge": {
+    "ceiling": 3.16,
+    "site": [-9.6,-4.45,9.25,6.4],
+    "outline": [[-8.3,-3.8],[8.55,-3.8],[8.55,1.6],[0.4,1.6],[0.4,3.4],[-8.3,3.4]],
+    "yards": [
+      { "name": "RIDGE TERRACE", "bounds": [-8.55,3.4,8.8,5.95], "label": [-2.1,5.23] },
+      { "name": "SUITE DECK", "bounds": [0.4,1.6,8.8,3.38], "label": [6.07,2.6] }
+    ],
+    "areas": [
+      { "name": "Hearth room", "bounds": [-8.3,-1.2,0.4,3.4], "label": [-5.4,1.75], "surface": "oak" },
+      { "name": "Kitchen", "bounds": [-8.3,-3.8,0.4,-1.2], "label": [-5.95,-2.28], "surface": "limestone" },
+      { "name": "Reading gallery", "bounds": [0.4,-3.8,4.28,1.6], "label": [2.26,-2.83], "surface": "limestone" },
+      { "name": "Suite", "bounds": [4.28,-3.8,8.55,1.6], "label": [6.62,-2.2], "surface": "oak" }
+    ],
+    "symbols": [
+      { "kind":"sofa", "bounds":[-6.53,-0.58,-4.14,0.33] },
+      { "kind":"table", "bounds":[-6.05,0.58,-4.82,1.23] },
+      { "kind":"joinery", "bounds":[-7.92,-3.69,-2.65,-3.04] },
+      { "kind":"table", "bounds":[-4.15,-2.51,-1.91,-1.62] },
+      { "kind":"table", "bounds":[1.05,-1.06,2.65,-0.32] },
+      { "kind":"bed", "bounds":[6.34,-0.76,8.29,1.04] },
+      { "kind":"joinery", "bounds":[7.96,-3.53,8.44,-1.45] }
+    ],
+    "walls": [
+      { "from":[-8.3,-3.8], "to":[0.4,-3.8], "material":"slate", "openings":[[0.75,3.75,1.24,2.55,"glass",3]] },
+      { "from":[-8.3,-3.8], "to":[-8.3,3.4], "material":"charred-timber", "openings":[[2.7,6.69,0.42,2.62,"glass",3]] },
+      { "from":[-8.3,3.4], "to":[0.4,3.4], "material":"charred-timber", "openings":[[0.3,4.28,0.06,2.9,"glass",3],[4.43,5.95,0.02,2.9,"opening",1],[6.08,8.45,0.06,2.9,"glass",2]] },
+      { "from":[0.4,-3.8], "to":[0.4,3.4], "material":"charred-timber", "openings":[[1.07,3.40,0.02,2.69,"opening",1],[6.0,6.98,0.68,2.60,"glass",1]] },
+      { "from":[0.4,-3.8], "to":[8.55,-3.8], "material":"slate", "height":2.87, "openings":[[1.05,3.20,0.97,2.42,"glass",2],[5.17,7.53,1.23,2.44,"glass",2]] },
+      { "from":[8.55,-3.8], "to":[8.55,1.6], "material":"slate", "height":2.87, "openings":[[0.46,1.53,0.85,2.36,"glass",1]] },
+      { "from":[0.4,1.6], "to":[8.55,1.6], "material":"slate", "height":2.87, "openings":[[0.32,1.84,0.03,2.62,"glass",2],[1.97,3.52,0.02,2.62,"opening",1],[4.19,7.86,0.05,2.62,"glass",3]] },
+      { "from":[4.28,-3.8], "to":[4.28,1.6], "material":"plaster", "height":2.87, "openings":[[1.19,2.80,0.01,2.32,"opening",1]] }
+    ]
+  },
+  "lantern": {
+    "ceiling": 3.38,
+    "site": [-9.65,-4.8,9.65,6.1],
+    "outline": [[-8.65,-4.1],[-1.9,-4.1],[-1.9,-1.6],[1.9,-1.6],[1.9,-4.1],[8.65,-4.1],[8.65,4.2],[1.9,4.2],[1.9,1.4],[-1.9,1.4],[-1.9,4.2],[-8.65,4.2]],
+    "yards": [
+      { "name":"LIGHT GARDEN", "bounds":[-1.9,-4.1,1.9,-1.6], "label":[0,-2.12] },
+      { "name":"ENTRY COURT", "bounds":[-1.9,1.4,1.9,5.62], "label":[0,2.46] }
+    ],
+    "areas": [
+      { "name":"Salon", "bounds":[-8.65,-0.55,-1.9,4.2], "label":[-6.18,2.15], "surface":"limestone" },
+      { "name":"Galley", "bounds":[-8.65,-4.1,-1.9,-0.55], "label":[-4.28,-2.97], "surface":"limestone" },
+      { "name":"Glazed link", "bounds":[-1.9,-1.6,1.9,1.4], "label":[0,-0.05], "surface":"limestone" },
+      { "name":"Studio", "bounds":[1.9,-4.1,8.65,0.1], "label":[4.35,-2.63], "surface":"oak" },
+      { "name":"Suite", "bounds":[1.9,0.1,8.65,4.2], "label":[4.48,2.90], "surface":"oak" }
+    ],
+    "symbols": [
+      { "kind":"sofa", "bounds":[-7.99,-0.16,-5.64,0.75] },
+      { "kind":"table", "bounds":[-7.60,1.01,-6.37,1.72] },
+      { "kind":"joinery", "bounds":[-8.12,-4.0,-3.05,-3.45] },
+      { "kind":"table", "bounds":[-5.2,-2.42,-3.13,-1.57] },
+      { "kind":"table", "bounds":[5.93,-3.06,8.02,-2.15] },
+      { "kind":"joinery", "bounds":[8.1,-3.7,8.51,-0.49] },
+      { "kind":"bed", "bounds":[6.17,1.48,8.26,3.27] },
+      { "kind":"tree", "bounds":[-0.68,-3.98,0.84,-2.66] },
+      { "kind":"tree", "bounds":[-0.16,3.84,1.04,5.02] }
+    ],
+    "walls": [
+      { "from":[-8.65,-4.1], "to":[-1.9,-4.1], "material":"brick", "openings":[[1.15,5.65,1.48,2.71,"glass",4]] },
+      { "from":[-8.65,-4.1], "to":[-8.65,4.2], "material":"brick", "openings":[[3.76,7.12,0.92,2.75,"glass",3]] },
+      { "from":[-8.65,4.2], "to":[-1.9,4.2], "material":"brick", "openings":[[0.47,2.83,0.07,2.87,"glass",2],[3.08,4.88,0.02,2.87,"opening",1],[5.15,6.42,0.09,2.87,"glass",1]] },
+      { "from":[-1.9,-4.1], "to":[-1.9,4.2], "material":"brick", "openings":[[0.39,2.29,0.27,2.85,"glass",2],[2.71,5.03,0.02,2.79,"opening",1],[5.99,7.85,0.1,2.83,"glass",2]] },
+      { "from":[-1.9,-1.6], "to":[1.9,-1.6], "material":"bronze", "height":2.96, "openings":[[0.03,3.77,0.045,2.87,"glass",3]] },
+      { "from":[-1.9,1.4], "to":[1.9,1.4], "material":"bronze", "height":2.96, "openings":[[0.03,0.87,0.048,2.87,"glass",1],[0.96,2.83,0.02,2.87,"opening",1],[2.92,3.77,0.045,2.87,"glass",1]] },
+      { "from":[1.9,-4.1], "to":[8.65,-4.1], "material":"brick", "height":3.66, "openings":[[0.4,2.84,2.55,3.43,"glass",2],[3.10,6.33,2.55,3.43,"glass",3]] },
+      { "from":[1.9,-4.1], "to":[1.9,4.2], "material":"brick", "height":3.66, "openings":[[0.43,2.30,0.04,2.83,"glass",2],[2.72,5.08,0.02,2.79,"opening",1],[5.91,7.97,0.05,2.81,"glass",2]] },
+      { "from":[8.65,-4.1], "to":[8.65,4.2], "material":"brick", "height":3.66, "openings":[[0.55,4.02,2.51,3.45,"glass",3],[4.56,7.75,0.67,2.86,"glass",3]] },
+      { "from":[1.9,4.2], "to":[8.65,4.2], "material":"brick", "height":3.66, "openings":[[0.41,2.30,0.02,2.84,"opening",1],[2.52,6.30,0.05,2.84,"glass",3]] },
+      { "from":[4.18,0.1], "to":[8.65,0.1], "material":"plaster", "height":3.66, "openings":[[0.32,2.08,0.02,2.55,"opening",1]] }
+    ]
+  }
+}

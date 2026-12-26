@@ -1,0 +1,38 @@
+{
+  "concrete": {
+    "id": "concrete_wall_008",
+    "maps": {
+      "color": "concrete-color.jpg",
+      "normal": "concrete-normal.jpg",
+      "roughness": "concrete-roughness.jpg"
+    },
+    "license": "CC0-1.0"
+  },
+  "oak": {
+    "id": "oak_veneer_02",
+    "maps": {
+      "color": "oak-color.jpg",
+      "normal": "oak-normal.jpg",
+      "roughness": "oak-roughness.jpg"
+    },
+    "license": "CC0-1.0"
+  },
+  "limestone": {
+    "id": "Travertine009",
+    "maps": {
+      "color": "limestone-color.jpg",
+      "normal": "limestone-normal.jpg",
+      "roughness": "limestone-roughness.jpg"
+    },
+    "license": "CC0-1.0"
+  },
+  "gravel": {
+    "id": "brown_mud_02",
+    "maps": {
+      "color": "gravel-color.jpg",
+      "normal": "gravel-normal.jpg",
+      "roughness": "gravel-roughness.jpg"
+    },
+    "license": "CC0-1.0"
+  }
+}

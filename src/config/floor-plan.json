@@ -1,0 +1,27 @@
+{
+  "ceiling": 3.12,
+  "areas": [
+    { "name": "Living", "bounds": [-8.6,-1.1,-0.8,4.2], "label": [-5.4,2.2], "size": "37.5 m²", "surface": "limestone" },
+    { "name": "Dining / kitchen", "bounds": [-8.6,-5.2,-0.8,-1.1], "label": [-4.5,-3], "size": "32.0 m²", "surface": "limestone" },
+    { "name": "Gallery", "bounds": [-0.8,-5.2,4.5,-2.55], "label": [1.85,-3.85], "size": "14.0 m²", "surface": "limestone" },
+    { "name": "Suite", "bounds": [4.5,-2.55,9.1,4.2], "label": [7.8,1.5], "size": "31.1 m²", "surface": "oak" },
+    { "name": "Bath", "bounds": [4.5,-5.2,9.1,-2.55], "label": [7.05,-4.1], "size": "12.2 m²", "surface": "limestone" }
+  ],
+  "courtyard": [-0.8,-2.55,4.5,4.2],
+  "pool": [-2.4,5.8,8.8,8.1],
+  "olive": [2.0,1.55],
+  "walls": [
+    { "from": [-8.6,-5.2], "to": [-0.8,-5.2], "material": "concrete", "openings": [[2.4,6.65,1.48,2.71,"glass",4]] },
+    { "from": [-0.8,-5.2], "to": [4.5,-5.2], "material": "concrete", "openings": [[0.5,4.75,1.4,2.74,"glass",4]] },
+    { "from": [4.5,-5.2], "to": [9.1,-5.2], "material": "limestone", "openings": [[1.06,2.7,1.65,2.8,"glass",1]] },
+    { "from": [-8.6,-5.2], "to": [-8.6,4.2], "material": "concrete", "openings": [[3.6,7.6,1.72,2.9,"glass",3]] },
+    { "from": [-8.6,4.2], "to": [-0.8,4.2], "material": "concrete", "openings": [[1.0,3.14,0,2.77,"entry",1],[3.14,7.46,0.08,2.77,"glass",3]] },
+    { "from": [-0.8,-2.55], "to": [-0.8,4.2], "material": "concrete", "openings": [[0.21,6.43,0.04,2.78,"glass",4]] },
+    { "from": [-0.8,-2.55], "to": [4.5,-2.55], "material": "concrete", "openings": [[0.16,1.25,0.02,2.76,"opening",1],[1.25,5.15,0.02,2.76,"glass",3]] },
+    { "from": [4.5,-2.55], "to": [4.5,4.2], "material": "limestone", "openings": [[0.3,1.64,0.02,2.74,"opening",1],[1.64,5.89,0.02,2.74,"glass",3]] },
+    { "from": [4.5,4.2], "to": [9.1,4.2], "material": "limestone", "openings": [[0.96,3.74,0.06,2.64,"glass",2]] },
+    { "from": [9.1,-5.2], "to": [9.1,4.2], "material": "limestone", "openings": [] },
+    { "from": [4.5,-5.2], "to": [4.5,-2.55], "material": "plaster", "openings": [[0.78,1.64,0,2.19,"opening",1]] },
+    { "from": [4.5,-2.55], "to": [9.1,-2.55], "material": "plaster", "openings": [[0.52,1.55,0,2.19,"opening",1]] }
+  ]
+}
